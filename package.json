@@ -2,7 +2,7 @@
   "name": "pebble-vertical-split-face",
   "author": "Anton dela Cruz",
   "version": "1.0.0",
-  "keywords": ["pebble-app"],
+  "keywords": ["pebble-app", "pebble-watchface"],
   "private": true,
   "dependencies": {},
   "pebble": {
