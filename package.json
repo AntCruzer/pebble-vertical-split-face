@@ -1,0 +1,27 @@
+{
+  "name": "pebble-vertical-split-face",
+  "author": "Anton dela Cruz",
+  "version": "1.0.0",
+  "keywords": ["pebble-app"],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "pebble-vertical-split-face",
+    "uuid": "cdcb037d-aa93-46e8-a1fb-e93e4e0114c0",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "emery"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "messageKeys": [
+      "PhoneBattery",
+      "PhoneCharging"
+    ],
+    "resources": {
+      "media": []
+    }
+  }
+}
