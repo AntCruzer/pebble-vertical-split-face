@@ -16,6 +16,7 @@
     "watchapp": {
       "watchface": true
     },
+    "capabilities": ["health"],
     "messageKeys": [
       "PhoneBattery",
       "PhoneCharging"

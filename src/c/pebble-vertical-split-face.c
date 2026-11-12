@@ -106,7 +106,7 @@ static void draw_phone_icon(GContext *ctx, int x, int y) {
   }
 }
 
-/* WATCH ICON */
+/* STEPS ICON */
 
 static void draw_steps_icon(GContext *ctx, int x, int y) {
   // Two tiny opposing footprints, drawn in solid monochrome.
@@ -140,7 +140,6 @@ static void draw_heart_icon(GContext *ctx, int x, int y) {
     }
   }
 }
-
 
 static void draw_metric_text(GContext *ctx, const char *text, int y) {
   graphics_draw_text(ctx, text,
@@ -182,7 +181,6 @@ static void face_update_proc(Layer *layer, GContext *ctx) {
 }
 
 //////////* END OF GRAPHICS *//////////
-
 
 static void update_clock(const struct tm *now) {
 
@@ -232,10 +230,16 @@ static void connection_handler(bool connected) {
   }
 
   if (!connected) {
+
+    // no phone connected
     snprintf(s_phone_text, sizeof(s_phone_text), "OFF");
   } else if (s_phone_percent >= 0) {
+
+    // phone percentage to display
     snprintf(s_phone_text, sizeof(s_phone_text), "%d%%", s_phone_percent);
   } else {
+
+    // CURRENT RESULT WHILE PHONE CONNECTED
     snprintf(s_phone_text, sizeof(s_phone_text), "--");
   }
   layer_mark_dirty(s_face_layer);
@@ -277,8 +281,20 @@ static void refresh_health(void) {
   HealthServiceAccessibilityMask heart_available =
       health_service_metric_accessible(HealthMetricHeartRateBPM, now, now);
       
+  APP_LOG(
+    APP_LOG_LEVEL_INFO,
+    "Heart rate accessibility: %d",
+    (int)heart_available
+  );
   if (heart_available & HealthServiceAccessibilityMaskAvailable) {
     HealthValue bpm = health_service_peek_current_value(HealthMetricHeartRateBPM);
+    
+  APP_LOG(
+    APP_LOG_LEVEL_INFO,
+    "Heart rate reading: %ld",
+    (long)bpm
+  );
+
     if (bpm > 0) {
       snprintf(s_heart_text, sizeof(s_heart_text), "%lu", (unsigned long)bpm);
     } else {
@@ -312,6 +328,12 @@ static void inbox_received(DictionaryIterator *iter, void *context) {
   }
   if (charging) {
     s_phone_charging = charging->value->int32 != 0;
+    APP_LOG(
+    APP_LOG_LEVEL_INFO,
+    "Phone charging: %d",
+    s_phone_charging
+  );
+
   }
   connection_handler(s_connected);
 }
@@ -359,7 +381,6 @@ static void init(void) {
   // Display message to user
   window_stack_push(s_window, true);
 }
-
 
 static void deinit(void) {
   
